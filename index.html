@@ -20,7 +20,7 @@
       padding: 20px;
       border-radius: 20px;
       box-shadow: 0 0 20px #0ff, 0 0 40px #0ff inset;
-      width: 300px;
+      width: 320px;
     }
 
     .title {
@@ -69,14 +69,13 @@
       box-shadow: 0 0 20px #0ff;
     }
 
-    .equal {
-      grid-column: span 2;
+    .op {
       background: #0ff;
       color: #000;
-      box-shadow: 0 0 20px #0ff;
+      box-shadow: 0 0 15px #0ff;
     }
 
-    .equal:hover {
+    .op:hover {
       background: #0cc;
     }
 
@@ -98,27 +97,32 @@
     <input type="text" id="display" class="display" disabled>
 
     <div class="buttons">
-      <button onclick="clearDisplay()" class="clear">C</button>
-      <button onclick="append('/')">/</button>
-      <button onclick="append('*')">*</button>
-      <button onclick="append('-')">-</button>
-
+      <!-- Row 1 -->
       <button onclick="append('7')">7</button>
       <button onclick="append('8')">8</button>
       <button onclick="append('9')">9</button>
-      <button onclick="append('+')">+</button>
+      <button class="op" onclick="append('/')">/</button>
 
+      <!-- Row 2 -->
       <button onclick="append('4')">4</button>
       <button onclick="append('5')">5</button>
       <button onclick="append('6')">6</button>
-      <button onclick="calculate()" class="equal">=</button>
+      <button class="op" onclick="append('*')">*</button>
 
+      <!-- Row 3 -->
       <button onclick="append('1')">1</button>
       <button onclick="append('2')">2</button>
       <button onclick="append('3')">3</button>
+      <button class="op" onclick="append('-')">-</button>
 
+      <!-- Row 4 -->
       <button onclick="append('0')">0</button>
       <button onclick="append('.')">.</button>
+      <button class="clear" onclick="clearDisplay()">C</button>
+      <button class="op" onclick="append('+')">+</button>
+
+      <!-- Row 5 -->
+      <button style="grid-column: span 4;" class="op" onclick="calculate()">=</button>
     </div>
   </div>
 
